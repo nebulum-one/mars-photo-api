@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWVWGB4YLT"></script>
@@ -10,351 +10,458 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-WWVWGB4YLT');
 </script>
-  
-  <!-- Primary Meta Tags -->
-  <title>NASA Mars Rover API - Curiosity, Perseverance & Opportunity Photos | Nebulum One</title>
-  <meta name="title" content="NASA Mars Rover API - Curiosity, Perseverance & Opportunity Photos | Nebulum One">
-  <meta name="description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers. Real-time mission data with simple JSON responses.">
-  <meta name="keywords" content="mars rover api, nasa api, mars photos api, curiosity rover, perseverance rover, mars images, space api, planetary data, mars surface photos, rest api">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rovers.nebulum.one/">
-  <meta property="og:title" content="Mars Rover API - NASA Curiosity, Perseverance & Opportunity Photos">
-  <meta property="og:description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers.">
-  <meta property="og:image" content="https://rovers.nebulum.one/og-image.jpg">
-  
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://rovers.nebulum.one/">
-  <meta property="twitter:title" content="Mars Rover API - NASA Curiosity, Perseverance & Opportunity Photos">
-  <meta property="twitter:description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers.">
-  <meta property="twitter:image" content="https://rovers.nebulum.one/twitter-image.jpg">
-  
-  <!-- Additional SEO Tags -->
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  <meta name="author" content="Nebulum">
-  <link rel="canonical" href="https://rovers.nebulum.one/">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg">
-  <link rel="apple-touch-icon" href="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg">
+<title>NASA Mars Rover API - Curiosity, Perseverance & Opportunity Photos | Nebulum One</title>
+<meta name="title" content="NASA Mars Rover API - Curiosity, Perseverance & Opportunity Photos | Nebulum One">
+<meta name="description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers. Real-time mission data with simple JSON responses.">
+<meta name="keywords" content="mars rover api, nasa api, mars photos api, curiosity rover, perseverance rover, mars images, space api, planetary data, mars surface photos, rest api">
 
-  
-  <!-- Schema.org Markup for APIs -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebAPI",
-    "name": "Nebulum Mars Rover API",
-    "description": "REST API providing access to NASA Mars rover mission photos from Curiosity, Perseverance, Opportunity, and Spirit rovers",
-    "url": "https://rovers.nebulum.one/",
-    "documentation": "https://rovers.nebulum.one/api/v1",
-    "provider": {
-      "@type": "Organization",
-      "name": "Nebulum"
-    }
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rovers.nebulum.one/">
+<meta property="og:title" content="Mars Rover API - NASA Curiosity, Perseverance & Opportunity Photos">
+<meta property="og:description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers.">
+<meta property="og:image" content="https://rovers.nebulum.one/og-image.jpg">
+
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://rovers.nebulum.one/">
+<meta property="twitter:title" content="Mars Rover API - NASA Curiosity, Perseverance & Opportunity Photos">
+<meta property="twitter:description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers.">
+<meta property="twitter:image" content="https://rovers.nebulum.one/twitter-image.jpg">
+
+<meta name="robots" content="index, follow">
+<meta name="language" content="English">
+<meta name="author" content="Nebulum">
+<link rel="canonical" href="https://rovers.nebulum.one/">
+<link rel="icon" type="image/jpeg" href="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg">
+<link rel="apple-touch-icon" href="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "Nebulum Mars Rover API",
+  "description": "REST API providing access to NASA Mars rover mission photos from Curiosity, Perseverance, Opportunity, and Spirit rovers",
+  "url": "https://rovers.nebulum.one/",
+  "documentation": "https://rovers.nebulum.one/api/v1",
+  "provider": { "@type": "Organization", "name": "Nebulum" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f5f2ea;
+    --card: #fbfaf6;
+    --sunk: #ebe7db;
+    --ink: #1c1b18;
+    --muted: #5a5850;
+    --line: #dcd8cb;
+    --green: #1f4f3f;
+    --green-soft: #d6ecc4;
+    --blue: #2c5a7a;
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
   }
-  </script>
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #121212;
-      color: #f5f5f5;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    header {
-      padding: 4rem 0 3rem;
-      text-align: center;
-    }
-    h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, #d9f19e 0%, #a8d96e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .subtitle {
-      font-size: 1.25rem;
-      color: #aaa;
-      margin-bottom: 0.5rem;
-    }
-    .base-url {
-      display: inline-block;
-      background: #171717;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
-      font-family: 'Courier New', monospace;
-      font-size: 0.95rem;
-      color: #d9f19e;
-      margin-top: 1rem;
-    }
-    .rovers-section {
-      padding: 3rem 0;
-    }
-    .section-title {
-      font-size: 1.75rem;
-      margin-bottom: 2rem;
-      text-align: center;
-      color: #d9f19e;
-    }
-    .rovers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-bottom: 4rem;
-    }
-    .rover-card {
-      background: #171717;
-      border-radius: 1rem;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .rover-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 30px rgba(217, 241, 158, 0.15);
-    }
-    .rover-img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      display: block;
-    }
-    .rover-content {
-      padding: 1.5rem;
-    }
-    .rover-name {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: #d9f19e;
-    }
-    .rover-stats {
-      color: #aaa;
-      font-size: 0.95rem;
-    }
-    .endpoints-section {
-      padding: 3rem 0 4rem;
-    }
-    .endpoint {
-      background: #171717;
-      border-radius: 1rem;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      border-left: 4px solid #d9f19e;
-    }
-    .endpoint-title {
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-      color: #d9f19e;
-    }
-    .endpoint-url {
-      background: #121212;
-      padding: 1rem;
-      border-radius: 0.5rem;
-      font-family: 'Courier New', monospace;
-      font-size: 0.9rem;
-      color: #f5f5f5;
-      margin-bottom: 1rem;
-      word-break: break-all;
-      border: 1px solid #2a2a2a;
-    }
-    .endpoint-example {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-    .example-img {
-      width: 100%;
-      border-radius: 0.5rem;
-      border: 2px solid #2a2a2a;
-    }
-    .try-it-btn {
-      display: inline-block;
-      background: #d9f19e;
-      color: #121212;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.5rem;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      margin-top: 0.5rem;
-    }
-    .try-it-btn:hover {
-      background: #c5e085;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(217, 241, 158, 0.3);
-    }
-    footer {
-      text-align: center;
-      padding: 3rem 0;
-      color: #666;
-      border-top: 1px solid #2a2a2a;
-    }
-    footer a {
-      color: #d9f19e;
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-    @media (max-width: 768px) {
-      h1 {
-        font-size: 2rem;
-      }
-      .endpoint-example {
-        grid-template-columns: 1fr;
-      }
-      .rovers-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .mono { font-family: var(--mono); }
+  .label { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  em { font-style: italic; color: var(--green); }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(245,242,234,.92); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
+  .brand { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; display: flex; align-items: center; gap: .6rem; }
+  .brand img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .navlinks { display: flex; align-items: center; gap: 1.75rem; font-size: .92rem; color: var(--muted); }
+  .navlinks a { text-decoration: none; }
+  .navlinks a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; font: 600 .95rem var(--sans); background: var(--green); color: #fff !important; padding: .7rem 1.4rem; border-radius: 999px; border: 0; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #173d30; }
+  .btn.sm { padding: .55rem 1.2rem; font-size: .9rem; }
+  .btn.ghost { background: transparent; color: var(--ink) !important; border: 1px solid var(--line); }
+  .btn.ghost:hover { background: var(--card); }
+
+  /* Hero */
+  .hero { padding: 5rem 0 5.5rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: start; }
+  .badge { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 2rem; }
+  .badge i { width: 20px; height: 20px; border-radius: 4px; background: var(--green); display: inline-block; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.05; margin-bottom: 1.75rem; }
+  .lede { font-size: 1.15rem; color: #34332e; max-width: 34rem; margin-bottom: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+  .fine { font-size: .9rem; color: var(--muted); max-width: 34rem; }
+  .fine a { text-underline-offset: 2px; }
+
+  .short { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.75rem 1.75rem 1.5rem; box-shadow: 0 18px 40px -24px rgba(0,0,0,.25); }
+  .short .label { color: var(--ink); margin-bottom: 1rem; display: block; }
+  .short dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px dashed var(--line); font-size: .95rem; }
+  .short dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); padding-top: .2rem; }
+  .short dd { word-break: break-word; }
+  .short code { font-family: var(--mono); font-size: .85rem; }
+
+  /* Sections */
+  section.block { border-top: 1px solid var(--line); padding: 5rem 0; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 3rem; }
+  .head h2 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; }
+  .head p { color: #34332e; font-size: 1.05rem; }
+
+  /* Rovers */
+  .rovers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .rover { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+  .rover img { width: 100%; height: 260px; object-fit: cover; display: block; background: var(--sunk); }
+  .rover div { padding: 1.5rem; }
+  .rover h3 { font-size: 1.5rem; margin-bottom: .4rem; font-weight: 600; }
+  .rover p { color: var(--muted); font-size: .95rem; }
+
+  /* Endpoints */
+  .endpoint { display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); align-items: start; }
+  .endpoint:last-child { border-bottom: 1px solid var(--line); }
+  .endpoint h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .35rem; }
+  .endpoint p { color: var(--muted); font-size: .95rem; margin-bottom: .75rem; }
+  .path { font-family: var(--mono); font-size: .85rem; background: var(--sunk); padding: .55rem .8rem; border-radius: .4rem; display: block; overflow-x: auto; white-space: nowrap; }
+  .path b { color: var(--green); font-weight: 500; margin-right: .5rem; }
+  .endpoint .btn { align-self: center; }
+
+  /* Code */
+  .code { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+  .code .bar { padding: .6rem 1rem; border-bottom: 1px dashed var(--line); }
+  .code pre { font-family: var(--mono); font-size: .82rem; line-height: 1.7; padding: 1.25rem; overflow-x: auto; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .note { background: var(--sunk); border-radius: .5rem; padding: 1.1rem 1.4rem; margin-top: 1.5rem; font-size: .95rem; color: #34332e; }
+
+  /* Cameras */
+  .cams { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  details.cam { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 0 1.5rem; }
+  details.cam summary { padding: 1.25rem 0; font: 400 1.25rem var(--serif); cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  details.cam summary::-webkit-details-marker { display: none; }
+  details.cam summary::after { content: '+'; color: var(--green); }
+  details.cam[open] summary::after { content: '×'; }
+  .scroll { overflow-x: auto; padding-bottom: 1.25rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { text-align: left; padding: .55rem .6rem .55rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  td:first-child { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+  .tick { color: var(--green); }
+
+  /* FAQ */
+  .faq { max-width: 52rem; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { font: 400 1.15rem var(--serif); padding: 1.3rem 0; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--green); }
+  .faq details[open] summary::after { content: '×'; }
+  .faq details p { padding: 0 0 1.3rem; color: #34332e; max-width: 42rem; }
+
+  /* Try it */
+  .try { background: var(--green); color: #fff; padding: 5rem 0; }
+  .try .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .try .label { color: #bcd3c6; }
+  .try h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; margin: 1rem 0 1.25rem; }
+  .try em { color: var(--green-soft); }
+  .try p { color: #d8e6dd; font-size: 1.05rem; max-width: 24rem; }
+  .form { background: var(--card); color: var(--ink); border-radius: .75rem; padding: 2rem; box-shadow: 0 24px 50px -24px rgba(0,0,0,.5); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form label { display: block; font-size: .88rem; font-weight: 500; margin-bottom: .4rem; }
+  .form label span { font-weight: 400; color: var(--muted); }
+  .form input, .form select { width: 100%; font: 400 1rem var(--sans); padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; margin-bottom: 1.1rem; color: var(--ink); }
+  .form .btn { width: 100%; padding: .95rem; }
+  #out { margin-top: 1.25rem; font-size: .9rem; color: var(--muted); }
+  #out .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .75rem; }
+  #out img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .3rem; background: var(--sunk); display: block; }
+
+  footer { padding: 2.5rem 0; font-size: .9rem; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .head, .rovers, .split, .cams, .try .wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .navlinks a:not(.btn) { display: none; }
+    .hero { padding: 3rem 0; }
+    .endpoint { grid-template-columns: 1fr; }
+    .endpoint .btn { justify-self: start; }
+    .head { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Nebulum: NASA Mars Rovers API</h1>
-      <p class="subtitle">Access real-time Mars rover photos from NASA missions</p>
-      <div class="base-url">https://rovers.nebulum.one/api/v1</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg" alt="">Nebulum <em>Mars Rovers</em></a>
+    <div class="navlinks">
+      <a href="#rovers">Rovers</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="#cameras">Cameras</a>
+      <a href="#faq">Questions</a>
+      <a class="btn sm" href="#try">Try the API</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <section class="rovers-section">
-    <div class="container">
-      <h2 class="section-title">Active Rovers</h2>
-      <div class="rovers-grid">
-        <div class="rover-card">
-          <img src="https://web-production-3cafe.up.railway.app/explore/images/Perseverance_rover.jpg" alt="Perseverance Rover" class="rover-img">
-          <div class="rover-content">
-            <h3 class="rover-name">Perseverance</h3>
-            <p class="rover-stats">Landed: February 18, 2021<br>Mission: Search for signs of ancient life</p>
-          </div>
-        </div>
-        <div class="rover-card">
-          <img src="https://web-production-3cafe.up.railway.app/explore/images/Curiosity_rover.jpg" alt="Curiosity Rover" class="rover-img">
-          <div class="rover-content">
-            <h3 class="rover-name">Curiosity</h3>
-            <p class="rover-stats">Landed: August 6, 2012<br>Mission: Study Mars' climate and geology</p>
-          </div>
-        </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="badge label"><i></i>Free &middot; No API key</div>
+      <h1>Real photos from Mars.<br><em>One simple API.</em></h1>
+      <p class="lede">Browse images from NASA's Perseverance and Curiosity rovers by sol, Earth date or camera. Send a request and get clean JSON back, with no sign-up and no key.</p>
+      <div class="actions">
+        <a class="btn" href="#try">Try it live &rarr;</a>
+        <a class="btn ghost" href="#endpoints">See endpoints</a>
+      </div>
+      <p class="fine">Built for developers, educators, artists and citizen scientists. Data comes from NASA's raw image feeds.</p>
+    </div>
+
+    <aside class="short">
+      <span class="label">The short version</span>
+      <dl>
+        <div><dt>Base URL</dt><dd><code>https://rovers.nebulum.one/api/v1</code></dd></div>
+        <div><dt>Rovers</dt><dd>Perseverance and Curiosity</dd></div>
+        <div><dt>Search by</dt><dd>Sol, Earth date, camera, or photo ID</dd></div>
+        <div><dt>Format</dt><dd>JSON over plain GET requests</dd></div>
+        <div><dt>Access</dt><dd>Free, no authentication required</dd></div>
+        <div><dt>Data</dt><dd>NASA APIs, updated with new photos</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<section class="block" id="rovers">
+  <div class="wrap">
+    <div class="head">
+      <h2>The rovers <em>on Mars</em></h2>
+      <p>Two active missions, each with its own set of cameras for navigation, engineering and science.</p>
+    </div>
+    <div class="rovers">
+      <article class="rover">
+        <img src="https://web-production-3cafe.up.railway.app/explore/images/Perseverance_rover.jpg" alt="Perseverance rover" loading="lazy">
+        <div><h3>Perseverance</h3><p>Landed February 18, 2021. Searching for signs of ancient life.</p></div>
+      </article>
+      <article class="rover">
+        <img src="https://web-production-3cafe.up.railway.app/explore/images/Curiosity_rover.jpg" alt="Curiosity rover" loading="lazy">
+        <div><h3>Curiosity</h3><p>Landed August 6, 2012. Studying Mars' climate and geology.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="endpoints">
+  <div class="wrap">
+    <div class="head">
+      <h2>API <em>endpoints</em></h2>
+      <p>Every request is a GET against the base URL. Open any example below to see the raw JSON.</p>
+    </div>
+
+    <div class="endpoint">
+      <div>
+        <h3>Photo by ID</h3>
+        <p>Retrieve a single photo by its unique identifier.</p>
+        <code class="path"><b>GET</b>/photos/{id}</code>
+      </div>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/photos/878">Open example</a>
+    </div>
+    <div class="endpoint">
+      <div>
+        <h3>Photos by sol</h3>
+        <p>Photos from a specific Martian day since landing.</p>
+        <code class="path"><b>GET</b>/rovers/{rover}/photos?sol={sol_number}</code>
+      </div>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/Curiosity/photos?sol=3718">Open example</a>
+    </div>
+    <div class="endpoint">
+      <div>
+        <h3>Photos by Earth date</h3>
+        <p>Photos taken on a specific Earth calendar date.</p>
+        <code class="path"><b>GET</b>/rovers/{rover}/photos?earth_date={YYYY-MM-DD}</code>
+      </div>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/Perseverance/photos?earth_date=2025-11-06">Open example</a>
+    </div>
+    <div class="endpoint">
+      <div>
+        <h3>Filter by camera</h3>
+        <p>Add a camera abbreviation to any sol or date search.</p>
+        <code class="path"><b>GET</b>/rovers/{rover}/photos?sol={sol}&amp;camera={camera_abbr}</code>
+      </div>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/perseverance/photos?sol=1676&camera=NAVCAM_LEFT">Open example</a>
+    </div>
+    <div class="endpoint">
+      <div>
+        <h3>Latest photos</h3>
+        <p>The most recent photos a rover has sent back.</p>
+        <code class="path"><b>GET</b>/rovers/{rover}/latest_photos</code>
+      </div>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/Perseverance/latest_photos">Open example</a>
+    </div>
+    <div class="endpoint">
+      <div>
+        <h3>Mission manifest</h3>
+        <p>Landing date, max sol, total photos, and photo counts per sol.</p>
+        <code class="path"><b>GET</b>/manifests/{rover_name}</code>
+      </div>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/manifests/curiosity">Open example</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="quickstart">
+  <div class="wrap">
+    <div class="head">
+      <h2>Step onto Mars <em>in one request</em></h2>
+      <p>You don't need a NASA badge. Call the API from any language or straight from the browser.</p>
+    </div>
+    <div class="split">
+      <div class="code">
+        <div class="bar label">Request</div>
+<pre>fetch('https://rovers.nebulum.one/api/v1/rovers/curiosity/photos?earth_date=2026-02-15')
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data));</pre>
+      </div>
+      <div class="code">
+        <div class="bar label">Sample response</div>
+<pre>{
+  "photos": [{
+    "id": 91453,
+    "sol": 4809,
+    "camera": { "id": 28, "name": "MAHLI",
+      "full_name": "Mars Hand Lens Imager" },
+    "img_src": "https://mars.nasa.gov/msl-raw-images/...jpg",
+    "earth_date": "2026-02-15",
+    "rover": { "id": 2, "name": "Curiosity",
+      "landing_date": "2012-08-06" }
+  }]
+}</pre>
       </div>
     </div>
-  </section>
+    <p class="note">A full response for this sol includes 24 photos from several cameras (MAHLI, FHAZ, RHAZ, NAV). Each photo is organized by <strong>sol</strong> (Martian day since landing) and <strong>earth_date</strong>.</p>
+  </div>
+</section>
 
-  <section class="endpoints-section">
-    <div class="container">
-      <h2 class="section-title">API Endpoints</h2>
-
-      <div class="endpoint">
-        <h3 class="endpoint-title">Search by Photo ID</h3>
-        <div class="endpoint-url">GET /photos/{id}</div>
-        <p style="color: #aaa; margin-bottom: 1rem;">Retrieve a specific photo by its unique identifier</p>
-        <a href="https://rovers.nebulum.one/api/v1/photos/878" target="_blank" class="try-it-btn">Try Example →</a>
-        <div class="endpoint-example">
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Example Request:</p>
-            <div class="endpoint-url" style="margin: 0;">https://rovers.nebulum.one/api/v1/photos/878</div>
-          </div>
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Sample Image:</p>
-            <img src="https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00004/ids/edr/browse/edl/EDE_0004_0667288829_514ECM_N0010052EDLC00004_0020LUJ01_1200.jpg" alt="Mars photo" class="example-img">
-          </div>
-        </div>
-      </div>
-
-      <div class="endpoint">
-        <h3 class="endpoint-title">Curiosity - Search by Earth Date</h3>
-        <div class="endpoint-url">GET /rovers/curiosity/photos?earth_date={YYYY-MM-DD}</div>
-        <p style="color: #aaa; margin-bottom: 1rem;">Get Curiosity photos from a specific Earth date</p>
-        <a href="https://rovers.nebulum.one/api/v1/rovers/curiosity/photos?earth_date=2015-6-3" target="_blank" class="try-it-btn">Try Example →</a>
-        <div class="endpoint-example">
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Example Request:</p>
-            <div class="endpoint-url" style="margin: 0;">...curiosity/photos?earth_date=2015-6-3</div>
-          </div>
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Sample Image:</p>
-            <img src="https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/01715/opgs/edr/fcam/FLB_549757718EDR_F0632086FHAZ00206M_.JPG" alt="Curiosity photo" class="example-img">
-          </div>
-        </div>
-      </div>
-
-      <div class="endpoint">
-        <h3 class="endpoint-title">Curiosity - Search by Sol (Martian Day)</h3>
-        <div class="endpoint-url">GET /rovers/curiosity/photos?sol={sol_number}</div>
-        <p style="color: #aaa; margin-bottom: 1rem;">Get Curiosity photos from a specific Martian sol</p>
-        <a href="https://rovers.nebulum.one/api/v1/rovers/Curiosity/photos?sol=3718" target="_blank" class="try-it-btn">Try Example →</a>
-        <div class="endpoint-example">
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Example Request:</p>
-            <div class="endpoint-url" style="margin: 0;">...curiosity/photos?sol=3718</div>
-          </div>
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Sample Image:</p>
-            <img src="https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03718/opgs/edr/rcam/RLB_727562857EDR_F0991676RHAZ00337M_.JPG" alt="Curiosity photo" class="example-img">
-          </div>
-        </div>
-      </div>
-
-      <div class="endpoint">
-        <h3 class="endpoint-title">Perseverance - Search by Earth Date</h3>
-        <div class="endpoint-url">GET /rovers/perseverance/photos?earth_date={YYYY-MM-DD}</div>
-        <p style="color: #aaa; margin-bottom: 1rem;">Get Perseverance photos from a specific Earth date</p>
-        <a href="https://rovers.nebulum.one/api/v1/rovers/Perseverance/photos?earth_date=2025-11-06" target="_blank" class="try-it-btn">Try Example →</a>
-        <div class="endpoint-example">
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Example Request:</p>
-            <div class="endpoint-url" style="margin: 0;">...perseverance/photos?earth_date=2025-11-06</div>
-          </div>
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Sample Image:</p>
-            <img src="https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/01676/ids/edr/browse/ncam/NLF_1676_0815723491_722ECM_N0802956NCAM13676_04_195J01_1200.jpg" alt="Perseverance photo" class="example-img">
-          </div>
-        </div>
-      </div>
-
-      <div class="endpoint">
-        <h3 class="endpoint-title">Perseverance - Search by Sol (Martian Day)</h3>
-        <div class="endpoint-url">GET /rovers/perseverance/photos?sol={sol_number}</div>
-        <p style="color: #aaa; margin-bottom: 1rem;">Get Perseverance photos from a specific Martian sol</p>
-        <a href="https://rovers.nebulum.one/api/v1/rovers/Perseverance/photos?sol=1676" target="_blank" class="try-it-btn">Try Example →</a>
-        <div class="endpoint-example">
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Example Request:</p>
-            <div class="endpoint-url" style="margin: 0;">...perseverance/photos?sol=1676</div>
-          </div>
-          <div>
-            <p style="color: #aaa; margin-bottom: 0.5rem; font-size: 0.9rem;">Sample Image:</p>
-            <img src="https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/01676/ids/edr/browse/ncam/NLF_1676_0815718150_035ECM_N0802790NCAM00501_01_295J01_1200.jpg" alt="Perseverance photo" class="example-img">
-          </div>
-        </div>
-      </div>
+<section class="block" id="cameras">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cameras <em>to choose from</em></h2>
+      <p>Each camera has its own job. Color cameras suit science and outreach; grayscale ones handle navigation and safety.</p>
     </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>Built by <a href="https://nebulum.one" target="_blank">Nebulum</a> • Data from NASA APIs</p>
-      <p style="margin-top: 0.5rem; font-size: 0.9rem;">Free API for developers • No authentication required</p>
+    <div class="cams">
+      <details class="cam" open>
+        <summary>Perseverance</summary>
+        <div class="scroll"><table>
+          <tr><th>Camera</th><th>Type</th><th>Color</th><th>Purpose</th></tr>
+          <tr><td>EDL_RUCAM</td><td>EDL</td><td class="tick">Color</td><td>Parachute deployment during landing</td></tr>
+          <tr><td>EDL_RDCAM</td><td>EDL</td><td class="tick">Color</td><td>Terrain during descent</td></tr>
+          <tr><td>EDL_DDCAM</td><td>EDL</td><td class="tick">Color</td><td>Landing sequence from descent stage</td></tr>
+          <tr><td>EDL_PUCAM1</td><td>EDL</td><td class="tick">Color</td><td>Parachute during descent</td></tr>
+          <tr><td>EDL_PUCAM2</td><td>EDL</td><td class="tick">Color</td><td>Backup parachute monitoring</td></tr>
+          <tr><td>NAVCAM_LEFT</td><td>Navigation</td><td>Gray</td><td>Stereo navigation and path planning</td></tr>
+          <tr><td>NAVCAM_RIGHT</td><td>Navigation</td><td>Gray</td><td>Stereo navigation and path planning</td></tr>
+          <tr><td>MCZ_RIGHT</td><td>Science</td><td class="tick">Color</td><td>Zoomable color panoramas and geology</td></tr>
+          <tr><td>MCZ_LEFT</td><td>Science</td><td class="tick">Color</td><td>Zoomable color panoramas and geology</td></tr>
+          <tr><td>FRONT_HAZCAM_LEFT_A</td><td>Engineering</td><td>Gray</td><td>Obstacles in the rover's path</td></tr>
+          <tr><td>FRONT_HAZCAM_RIGHT_A</td><td>Engineering</td><td>Gray</td><td>Obstacles in the rover's path</td></tr>
+          <tr><td>REAR_HAZCAM_LEFT</td><td>Engineering</td><td>Gray</td><td>Terrain behind the rover</td></tr>
+          <tr><td>REAR_HAZCAM_RIGHT</td><td>Engineering</td><td>Gray</td><td>Terrain behind the rover</td></tr>
+          <tr><td>SKYCAM</td><td>Atmospheric</td><td class="tick">Color</td><td>Sky, clouds and atmosphere (MEDA)</td></tr>
+          <tr><td>SHERLOC_WATSON</td><td>Science</td><td class="tick">Color</td><td>Close-up macro of rock textures</td></tr>
+        </table></div>
+      </details>
+      <details class="cam" open>
+        <summary>Curiosity</summary>
+        <div class="scroll"><table>
+          <tr><th>Camera</th><th>Type</th><th>Color</th><th>Purpose</th></tr>
+          <tr><td>FHAZ</td><td>Engineering</td><td>Gray</td><td>Obstacles ahead of the rover</td></tr>
+          <tr><td>RHAZ</td><td>Engineering</td><td>Gray</td><td>Terrain behind the rover</td></tr>
+          <tr><td>MAST</td><td>Science</td><td class="tick">Color</td><td>Color panoramas and geology</td></tr>
+          <tr><td>CHEMCAM</td><td>Science</td><td>Gray</td><td>Laser target spot imaging</td></tr>
+          <tr><td>MAHLI</td><td>Science</td><td class="tick">Color</td><td>Close-ups of rocks and soil</td></tr>
+          <tr><td>MARDI</td><td>EDL</td><td class="tick">Color</td><td>Landing descent images</td></tr>
+          <tr><td>NAVCAM</td><td>Navigation</td><td>Gray</td><td>Stereo navigation and path planning</td></tr>
+        </table></div>
+      </details>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <h2>Questions <em>developers ask</em></h2>
+      <p>Anything else? Reach out through <a href="https://nebulum.one/" target="_blank" rel="noopener">nebulum.one</a>.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Do I need an API key?</summary><p>No. The API is free and requires no authentication. Just send a GET request.</p></details>
+      <details><summary>What's the difference between sol and Earth date?</summary><p>A sol is one Martian day since the rover landed. An Earth date is the regular calendar date. You can search by either one.</p></details>
+      <details><summary>Where do the photos come from?</summary><p>Photos are served from NASA's raw image feeds. Each result includes an <code>img_src</code> link to the original image.</p></details>
+      <details><summary>How do I find the newest photos?</summary><p>Use <code>/rovers/{rover}/latest_photos</code>, or check the manifest endpoint for a rover's max sol and max date.</p></details>
+      <details><summary>Which rovers are supported?</summary><p>Perseverance and Curiosity. Use the rover name in the URL, for example <code>/rovers/perseverance/photos</code>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div>
+      <span class="label">Try the API</span>
+      <h2>Pick a rover, <em>see Mars.</em></h2>
+      <p>Choose a rover and a sol. This sends a real request to the API and shows the first few photos.</p>
+    </div>
+    <div class="form">
+      <div class="row">
+        <div>
+          <label for="rover">Rover</label>
+          <select id="rover"><option value="perseverance">Perseverance</option><option value="curiosity">Curiosity</option></select>
+        </div>
+        <div>
+          <label for="sol">Sol <span>(Martian day)</span></label>
+          <input id="sol" type="number" min="0" value="1676">
+        </div>
+      </div>
+      <button class="btn" id="go" type="button">Fetch photos</button>
+      <div id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Built by <a href="https://nebulum.one" target="_blank" rel="noopener">Nebulum</a> &middot; Data from NASA APIs</span>
+    <span>Free API for developers &middot; <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+  var go = document.getElementById('go'), out = document.getElementById('out');
+  go.addEventListener('click', function () {
+    var rover = document.getElementById('rover').value;
+    var sol = document.getElementById('sol').value || 0;
+    var url = 'https://rovers.nebulum.one/api/v1/rovers/' + rover + '/photos?sol=' + encodeURIComponent(sol);
+    out.textContent = 'Loading...';
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var photos = (d.photos || []).slice(0, 6);
+      if (!photos.length) { out.textContent = 'No photos found for that sol. Try a different number.'; return; }
+      out.innerHTML = '';
+      var p = document.createElement('div');
+      p.textContent = 'Showing ' + photos.length + ' of ' + d.photos.length + ' photos.';
+      var t = document.createElement('div'); t.className = 'thumbs';
+      photos.forEach(function (ph) {
+        var a = document.createElement('a'); a.href = ph.img_src; a.target = '_blank'; a.rel = 'noopener';
+        var i = document.createElement('img'); i.src = ph.img_src; i.alt = (ph.camera && ph.camera.full_name) || 'Mars photo'; i.loading = 'lazy';
+        a.appendChild(i); t.appendChild(a);
+      });
+      out.appendChild(p); out.appendChild(t);
+    }).catch(function () { out.textContent = 'Could not reach the API. Try again in a moment.'; });
+  });
+</script>
 </body>
 </html>
