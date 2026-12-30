@@ -31,6 +31,7 @@ opportunity.cameras.find_or_create_by(name: "NAVCAM", full_name: "Navigation Cam
 opportunity.cameras.find_or_create_by(name: "PANCAM", full_name: "Panoramic Camera")
 opportunity.cameras.find_or_create_by(name: "MINITES", full_name: "Miniature Thermal Emission Spectrometer (Mini-TES)")
 opportunity.cameras.find_or_create_by(name: "ENTRY", full_name: "Entry, Descent, and Landing Camera")
+opportunity.cameras.find_or_create_by(name: "MI", full_name: "Microscopic Imager")
 
 curiosity.cameras.find_or_create_by(name: "FHAZ", full_name: "Front Hazard Avoidance Camera")
 curiosity.cameras.find_or_create_by(name: "RHAZ", full_name: "Read Hazard Avoidance Camera")
@@ -46,8 +47,9 @@ spirit.cameras.find_or_create_by(name: "NAVCAM", full_name: "Navigation Camera")
 spirit.cameras.find_or_create_by(name: "PANCAM", full_name: "Panoramic Camera")
 spirit.cameras.find_or_create_by(name: "MINITES", full_name: "Miniature Thermal Emission Spectrometer (Mini-TES)")
 spirit.cameras.find_or_create_by(name: "ENTRY", full_name: "Entry, Descent, and Landing Camera")
+spirit.cameras.find_or_create_by(name: "MI", full_name: "Microscopic Imager")
 
 PerseveranceScraper.new.scrape
 CuriosityScraper.new.scrape
-OpportunitySpiritScraper.new(opportunity).scrape
-OpportunitySpiritScraper.new(spirit).scrape
+OpportunitySpiritScraper.new("Opportunity").scrape
+OpportunitySpiritScraper.new("Spirit").scrape

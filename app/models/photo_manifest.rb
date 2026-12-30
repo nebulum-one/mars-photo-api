@@ -3,7 +3,7 @@ class PhotoManifest
 
   attr_reader :rover
 
-  delegate :name, :landing_date, :launch_date, :status, :max_sol, :max_date, :total_photos, to: :rover
+  delegate :name, :landing_date, :launch_date, :status, :final_sol, :max_sol, :max_date, :total_photos, to: :rover
 
   def initialize(rover)
     @rover = rover

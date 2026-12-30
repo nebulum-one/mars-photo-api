@@ -2,6 +2,13 @@ class Rover < ActiveRecord::Base
   has_many :photos
   has_many :cameras
 
+  # Sol of the last contact, for missions that have ended
+  FINAL_SOLS = { "Spirit" => 2210, "Opportunity" => 5111 }.freeze
+
+  def final_sol
+    FINAL_SOLS[name]
+  end
+
   def max_sol
     photos.maximum :sol
   end

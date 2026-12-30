@@ -15,10 +15,15 @@ namespace :rovers do
     puts "🪐 All scrapers finished."
   end
 
-  desc "Fill missing photos: ROVER=curiosity|perseverance, optional FROM and TO sols"
+  desc "Fill missing photos: ROVER=curiosity|perseverance|spirit|opportunity, optional FROM and TO sols"
   task backfill: :environment do
-    scrapers = { "curiosity" => CuriosityScraper, "perseverance" => PerseveranceScraper }
-    scraper = scrapers.fetch(ENV.fetch("ROVER").downcase).new
+    scrapers = {
+      "curiosity" => -> { CuriosityScraper.new },
+      "perseverance" => -> { PerseveranceScraper.new },
+      "spirit" => -> { OpportunitySpiritScraper.new("Spirit") },
+      "opportunity" => -> { OpportunitySpiritScraper.new("Opportunity") }
+    }
+    scraper = scrapers.fetch(ENV.fetch("ROVER").downcase).call
 
     from = ENV.fetch("FROM", 0).to_i
     to = ENV.fetch("TO") { scraper.latest_sol }.to_i
