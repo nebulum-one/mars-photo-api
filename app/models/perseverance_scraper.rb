@@ -1,7 +1,10 @@
 class PerseveranceScraper
   require "open-uri"
   require "json"
-  BASE_URL = "https://mars.nasa.gov/mars2020/multimedia/raw-images/"
+  BASE_URL = "https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json"
+  # NASA keeps receiving images for a sol after newer sols appear, so recent sols are re-read
+  LOOKBACK_SOLS = 7
+  MAX_ATTEMPTS = 3
 
   attr_reader :rover
   def initialize
@@ -14,25 +17,27 @@ class PerseveranceScraper
     puts "✅ Finished scraping Perseverance."
   end
 
-  def collect_links
+  # Returns the sols that could not be fully loaded
+  def backfill(sols)
+    sols.reject { |sol| scrape_sol(sol) }
+  end
+
+  def latest_sol
+    fetch_json("#{BASE_URL}&latest=true")["latest_sol"].to_i
+  end
+
+  def collect_sols
     begin
-      response = JSON.parse(URI.open("https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json&latest=true").read)
-      latest_sol_available = response["latest_sol"].to_i
+      latest_sol_available = latest_sol
       latest_sol_scraped = rover.photos.maximum(:sol).to_i
 
       puts "📡 Latest sol available: #{latest_sol_available}, last scraped sol: #{latest_sol_scraped}"
 
-      if latest_sol_available <= latest_sol_scraped
-        puts "✅ No new sols to scrape for Perseverance."
-        return []
-      end
+      first_sol = [latest_sol_scraped - LOOKBACK_SOLS, 0].max
+      sols_to_scrape = (first_sol..latest_sol_available).to_a
+      puts "🪐 Scraping sols: #{sols_to_scrape.join(', ')}"
 
-      sols_to_scrape = ((latest_sol_scraped + 1)..latest_sol_available).to_a
-      puts "🪐 Scraping new sols: #{sols_to_scrape.join(', ')}"
-
-      sols_to_scrape.map do |sol|
-        "https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json&sol=#{sol}"
-      end
+      sols_to_scrape
     rescue StandardError => e
       puts "❌ Error fetching sol info: #{e.message}"
       []
@@ -42,31 +47,35 @@ class PerseveranceScraper
   private
 
   def create_photos
-    collected = collect_links
-    if collected.empty?
-      puts "⚠️ No new sols detected, skipping photo creation."
-      return
-    end
-
-    collected.each do |url|
-      scrape_photo_page(url)
-    end
+    failed = backfill(collect_sols)
+    puts "⚠️ Perseverance sols not fully loaded: #{failed.join(', ')}" if failed.any?
   end
 
-  def scrape_photo_page(url)
-    begin
-      data = JSON.parse(URI.open(url).read)
-      sol = data["sol"] || url[/sol=(\d+)/, 1]
-      puts "🧩 Processing sol #{sol} (#{data['images'].size} images)..."
+  def scrape_sol(sol)
+    data = fetch_json("#{BASE_URL}&sol=#{sol}")
+    puts "🧩 Processing sol #{sol} (#{data['images'].size} images)..."
 
-      data['images'].each do |image|
-        next unless image['sample_type'] == 'Full'
-        create_photo(image)
-      end
-    rescue OpenURI::HTTPError => e
-      puts "HTTP error occurred: #{e.message} for URL: #{url}. Skipping."
-    rescue StandardError => e
-      puts "Error occurred: #{e.message} for URL: #{url}. Skipping."
+    complete = true
+    data['images'].each do |image|
+      next unless image['sample_type'] == 'Full'
+      complete = false if create_photo(image) == false
+    end
+
+    complete
+  rescue StandardError => e
+    puts "Error occurred: #{e.message} for Perseverance sol #{sol}. Skipping."
+    false
+  end
+
+  def fetch_json(url)
+    attempts = 0
+    begin
+      JSON.parse(URI.open(url).read)
+    rescue StandardError
+      attempts += 1
+      raise if attempts >= MAX_ATTEMPTS
+      sleep attempts * 2
+      retry
     end
   end
 
@@ -88,6 +97,7 @@ class PerseveranceScraper
     end
   rescue => e
     puts "❌ Error creating photo for sol #{sol}: #{e.message}"
+    false
   end
 
   def camera_from_json(image)

@@ -14,4 +14,17 @@ namespace :rovers do
 
     puts "🪐 All scrapers finished."
   end
+
+  desc "Fill missing photos: ROVER=curiosity|perseverance, optional FROM and TO sols"
+  task backfill: :environment do
+    scrapers = { "curiosity" => CuriosityScraper, "perseverance" => PerseveranceScraper }
+    scraper = scrapers.fetch(ENV.fetch("ROVER").downcase).new
+
+    from = ENV.fetch("FROM", 0).to_i
+    to = ENV.fetch("TO") { scraper.latest_sol }.to_i
+    failed = scraper.backfill(from..to)
+
+    puts "🪐 Backfill of sols #{from}-#{to} finished."
+    puts "⚠️ Sols not fully loaded: #{failed.join(', ')}" if failed.any?
+  end
 end
