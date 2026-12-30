@@ -40,7 +40,6 @@ class OpportunitySpiritScraper
   # Returns the sols that could not be fully loaded
   def backfill(sols)
     rover.update(status: "complete")
-    volume_sols
     sols.reject { |sol| scrape_sol(sol) }
   end
 
@@ -50,20 +49,12 @@ class OpportunitySpiritScraper
     "#{BASE_URL}/#{rover.name.downcase}/mer#{ROVER_NUMBERS.fetch(rover.name)}#{volume}_0xxx/browse/"
   end
 
-  # Which sols each volume has, so that missing directories are not requested
-  def volume_sols
-    @volume_sols ||= VOLUMES.map do |volume|
-      sols = list(volume_url(volume)).map { |entry| entry[/\Asol(\d+)\/\z/, 1] }.compact.map(&:to_i)
-      [volume, sols.to_set]
-    end.to_h
-  end
-
   def scrape_sol(sol)
     complete = true
+    puts "🧩 Processing sol #{sol}..."
 
-    volume_sols.each do |volume, sols|
-      next unless sols.include?(sol)
-
+    # A volume with nothing for this sol has no directory, and list returns an empty array for it
+    VOLUMES.each do |volume|
       directory = "#{volume_url(volume)}sol#{sol.to_s.rjust(4, '0')}/edr/"
       images = latest_versions(list(directory))
       puts "🧩 Processing sol #{sol}, volume #{volume} (#{images.size} images)..."
