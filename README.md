@@ -3,7 +3,7 @@ API Version: [![Version](https://img.shields.io/badge/version-1.1.2-brightgreen.
 Build status: [![CircleCI](https://dl.circleci.com/status-badge/img/gh/corincerami/mars-photo-api/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/corincerami/mars-photo-api/tree/master)
 
 ## Introduction
-The Nebulum Mars Rover Photo API (https://rovers.nebulum.one/) provides live images from NASA's Perseverance and Curiosity rovers on Mars. It's designed to make rover photo data accessible to developers, educators, artists, and citizen scientists.
+The Nebulum Mars Rover Photo API (https://rovers.nebulum.one/) provides photos from NASA's Mars rovers: new images from Perseverance and Curiosity, and archive images from Opportunity and Spirit. It's designed to make rover photo data accessible to developers, educators, artists, and citizen scientists.
 
 Data is served from https://rovers.nebulum.one.
 
@@ -41,15 +41,27 @@ fetch('https://rovers.nebulum.one/api/v1/rovers/curiosity/photos?earth_date=2026
         "name": "Curiosity",
         "landing_date": "2012-08-06",
         "launch_date": null,
-        "status": null
+        "status": null,
+        "final_sol": null
       }
     }
-    // ...23 more photos
+    // ...more photos
   ]
 }
 ```
 
-*Full response includes 24 photos from multiple cameras (MAHLI, FHAZ, RHAZ, NAV) for this sol.*
+*The `rover` object is shortened here. The full response includes about 300 photos from the MAHLI, Mast, FHAZ, RHAZ and NAV cameras for this sol.*
+
+## Rovers
+
+| Rover        | Landed     | Status | Final sol | Photo source |
+|--------------|------------|--------|-----------|--------------|
+| Perseverance | 2021-02-18 | Active | -         | NASA raw image feed |
+| Curiosity    | 2012-08-06 | Active | -         | NASA raw image feed |
+| Opportunity  | 2004-01-25 | Mission ended | 5111 (June 2018) | NASA Planetary Data System |
+| Spirit       | 2004-01-04 | Mission ended | 2210 (March 2010) | NASA Planetary Data System |
+
+Rover and manifest responses include `final_sol`, the sol of the last contact. It is `null` for active rovers, and ended missions have a `status` of `complete`. `max_sol` is the last sol with photos, which can be earlier than `final_sol`.
 
 ## Photo Attributes
 Each rover stores photos organized by:
@@ -79,6 +91,11 @@ You can also filter by the camera that took the photo. Each camera has a unique 
 | REAR_HAZCAM_RIGHT      | Rear Hazard Avoidance Camera - Right | Engineering | ✗ | Monitors terrain behind rover (grayscale) |
 | SKYCAM                 | MEDA Skycam                      | Atmospheric | ✓ | Color imaging of sky, clouds, and atmospheric conditions |
 | SHERLOC_WATSON         | SHERLOC WATSON Camera            | Science | ✓ | Extreme close-up color macro imaging of rock textures |
+| SHERLOC_ACI            | SHERLOC Autofocus and Context Imager | Science | ✗ | Close-up context images for SHERLOC measurements (grayscale) |
+| SUPERCAM_RMI           | SuperCam Remote Micro Imager     | Science | ✓ | Detailed images of distant targets |
+| PIXL_MCC               | PIXL Micro Context Camera        | Science | ✗ | Positions the PIXL instrument on rock targets (grayscale) |
+| CACHECAM               | Sample Caching System Camera     | Engineering | ✗ | Inspects collected rock samples (grayscale) |
+| LCAM                   | Lander Vision System Camera      | EDL | ✗ | Guides the rover to a safe landing spot (grayscale) |
 
 **Camera Types:**
 - **EDL (Entry, Descent, Landing)**: One-time use cameras that documented Perseverance's landing sequence
@@ -98,6 +115,29 @@ You can also filter by the camera that took the photo. Each camera has a unique 
 | MAHLI        | Mars Hand Lens Imager            | Science | ✓ | Close-up color images of rocks and soil |
 | MARDI        | Mars Descent Imager              | EDL | ✓ | Color images during landing descent |
 | NAVCAM       | Navigation Camera                | Navigation | ✗ | Stereo navigation and path planning (grayscale) |
+
+Some of these cameras appear in responses under NASA's more specific names. Filtering by the name above matches all of them, and you can also filter by a specific name.
+
+| Filter  | Also matches |
+|---------|--------------|
+| FHAZ    | FHAZ_LEFT_A, FHAZ_RIGHT_A, FHAZ_LEFT_B, FHAZ_RIGHT_B |
+| RHAZ    | RHAZ_LEFT_A, RHAZ_RIGHT_A, RHAZ_LEFT_B, RHAZ_RIGHT_B |
+| NAVCAM  | NAV_LEFT_A, NAV_RIGHT_A, NAV_LEFT_B, NAV_RIGHT_B |
+| MAST    | MAST_LEFT, MAST_RIGHT |
+| CHEMCAM | CHEMCAM_RMI |
+
+### Opportunity and Spirit Rovers
+
+| Abbreviation | Camera Name                        | Type | Color | Purpose |
+|--------------|------------------------------------|------|-------|---------|
+| FHAZ         | Front Hazard Avoidance Camera      | Engineering | ✗ | Detects obstacles ahead of rover (grayscale) |
+| RHAZ         | Rear Hazard Avoidance Camera       | Engineering | ✗ | Monitors terrain behind rover (grayscale) |
+| NAVCAM       | Navigation Camera                  | Navigation | ✗ | Stereo navigation and path planning (grayscale) |
+| PANCAM       | Panoramic Camera                   | Science | ✗ | Panoramas, shot through color filters (grayscale) |
+| MI           | Microscopic Imager                 | Science | ✗ | Close-ups of rocks and soil (grayscale) |
+| ENTRY        | Entry, Descent, and Landing Camera | EDL | ✗ | Landing descent images (grayscale) |
+
+Opportunity and Spirit images are the archive's JPEG previews. Thumbnails are not included.
 
 ### Understanding Color vs Grayscale
 **Color cameras** (marked with ✓) capture full RGB images ideal for:
