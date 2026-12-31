@@ -29,9 +29,18 @@ class Photo < ActiveRecord::Base
     end
   end
 
+  # Documented camera names that NASA's feed splits into several cameras
+  CAMERA_GROUPS = {
+    "FHAZ" => %w[FHAZ_LEFT_A FHAZ_RIGHT_A FHAZ_LEFT_B FHAZ_RIGHT_B],
+    "RHAZ" => %w[RHAZ_LEFT_A RHAZ_RIGHT_A RHAZ_LEFT_B RHAZ_RIGHT_B],
+    "NAVCAM" => %w[NAV_LEFT_A NAV_RIGHT_A NAV_LEFT_B NAV_RIGHT_B],
+    "MAST" => %w[MAST_LEFT MAST_RIGHT],
+    "CHEMCAM" => %w[CHEMCAM_RMI]
+  }.freeze
+
   def self.search_by_camera(params, rover)
-    camera = rover.cameras.find_by name: params[:camera].upcase
-    where camera: camera
+    name = params[:camera].upcase
+    where camera: rover.cameras.where(name: [name] + CAMERA_GROUPS.fetch(name, []))
   end
 
   def log

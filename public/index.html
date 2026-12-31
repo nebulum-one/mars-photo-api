@@ -216,7 +216,7 @@
     <div>
       <div class="badge label"><i></i>Free &middot; No API key</div>
       <h1>Real photos from Mars.<br><em>One simple API.</em></h1>
-      <p class="lede">Browse images from NASA's Perseverance and Curiosity rovers by sol, Earth date or camera. Send a request and get clean JSON back, with no sign-up and no key.</p>
+      <p class="lede">Browse images from NASA's Perseverance, Curiosity, Opportunity and Spirit rovers by sol, Earth date or camera. Send a request and get clean JSON back, with no sign-up and no key.</p>
       <div class="actions">
         <a class="btn" href="#try">Try it live &rarr;</a>
         <a class="btn ghost" href="#endpoints">See endpoints</a>
@@ -228,7 +228,7 @@
       <span class="label">The short version</span>
       <dl>
         <div><dt>Base URL</dt><dd><code>https://rovers.nebulum.one/api/v1</code></dd></div>
-        <div><dt>Rovers</dt><dd>Perseverance and Curiosity</dd></div>
+        <div><dt>Rovers</dt><dd>Perseverance, Curiosity, Opportunity and Spirit</dd></div>
         <div><dt>Search by</dt><dd>Sol, Earth date, camera, or photo ID</dd></div>
         <div><dt>Format</dt><dd>JSON over plain GET requests</dd></div>
         <div><dt>Access</dt><dd>Free, no authentication required</dd></div>
@@ -242,7 +242,7 @@
   <div class="wrap">
     <div class="head">
       <h2>The rovers <em>on Mars</em></h2>
-      <p>Two active missions, each with its own set of cameras for navigation, engineering and science.</p>
+      <p>Two active missions and two completed ones, each with its own set of cameras.</p>
     </div>
     <div class="rovers">
       <article class="rover">
@@ -252,6 +252,14 @@
       <article class="rover">
         <img src="https://web-production-3cafe.up.railway.app/explore/images/Curiosity_rover.jpg" alt="Curiosity rover" loading="lazy">
         <div><h3>Curiosity</h3><p>Landed August 6, 2012. Studying Mars' climate and geology.</p></div>
+      </article>
+      <article class="rover">
+        <img src="https://web-production-3cafe.up.railway.app/explore/images/Opportunity_rover.jpg" alt="Opportunity rover" loading="lazy">
+        <div><h3>Opportunity</h3><p>Landed January 25, 2004. Mission ended: active until sol 5111 (June 2018).</p></div>
+      </article>
+      <article class="rover">
+        <img src="https://web-production-3cafe.up.railway.app/explore/images/Spirit_rover.jpg" alt="Spirit rover" loading="lazy">
+        <div><h3>Spirit</h3><p>Landed January 4, 2004. Mission ended: active until sol 2210 (March 2010).</p></div>
       </article>
     </div>
   </div>
@@ -389,6 +397,18 @@
           <tr><td>NAVCAM</td><td>Navigation</td><td>Gray</td><td>Stereo navigation and path planning</td></tr>
         </table></div>
       </details>
+      <details class="cam">
+        <summary>Opportunity and Spirit</summary>
+        <div class="scroll"><table>
+          <tr><th>Camera</th><th>Type</th><th>Color</th><th>Purpose</th></tr>
+          <tr><td>FHAZ</td><td>Engineering</td><td>Gray</td><td>Obstacles ahead of the rover</td></tr>
+          <tr><td>RHAZ</td><td>Engineering</td><td>Gray</td><td>Terrain behind the rover</td></tr>
+          <tr><td>NAVCAM</td><td>Navigation</td><td>Gray</td><td>Stereo navigation and path planning</td></tr>
+          <tr><td>PANCAM</td><td>Science</td><td>Gray</td><td>Panoramas, shot through color filters</td></tr>
+          <tr><td>MI</td><td>Science</td><td>Gray</td><td>Close-ups of rocks and soil</td></tr>
+          <tr><td>ENTRY</td><td>EDL</td><td>Gray</td><td>Landing descent images</td></tr>
+        </table></div>
+      </details>
     </div>
   </div>
 </section>
@@ -404,7 +424,7 @@
       <details><summary>What's the difference between sol and Earth date?</summary><p>A sol is one Martian day since the rover landed. An Earth date is the regular calendar date. You can search by either one.</p></details>
       <details><summary>Where do the photos come from?</summary><p>Photos are served from NASA's raw image feeds. Each result includes an <code>img_src</code> link to the original image.</p></details>
       <details><summary>How do I find the newest photos?</summary><p>Use <code>/rovers/{rover}/latest_photos</code>, or check the manifest endpoint for a rover's max sol and max date.</p></details>
-      <details><summary>Which rovers are supported?</summary><p>Perseverance and Curiosity. Use the rover name in the URL, for example <code>/rovers/perseverance/photos</code>.</p></details>
+      <details><summary>Which rovers are supported?</summary><p>Perseverance and Curiosity, which are active, and Opportunity and Spirit, whose missions have ended. Use the rover name in the URL, for example <code>/rovers/perseverance/photos</code>.</p></details>
     </div>
   </div>
 </section>
@@ -420,7 +440,7 @@
       <div class="row">
         <div>
           <label for="rover">Rover</label>
-          <select id="rover"><option value="perseverance">Perseverance</option><option value="curiosity">Curiosity</option></select>
+          <select id="rover"><option value="perseverance">Perseverance</option><option value="curiosity">Curiosity</option><option value="opportunity">Opportunity (ended, sol 5111)</option><option value="spirit">Spirit (ended, sol 2210)</option></select>
         </div>
         <div>
           <label for="sol">Sol <span>(Martian day)</span></label>
