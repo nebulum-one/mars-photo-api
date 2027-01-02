@@ -1,5 +1,5 @@
 # Mars Rover Photo API
-API Version: [![Version](https://img.shields.io/badge/version-1.1.2-brightgreen.svg)](http://github.com/chrisccerami/mars-photo-api)
+API Version: [![Version](https://img.shields.io/badge/version-1.1.2-brightgreen.svg)](https://github.com/koda-institute/mars-photo-api)
 Build status: [![CircleCI](https://dl.circleci.com/status-badge/img/gh/corincerami/mars-photo-api/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/corincerami/mars-photo-api/tree/master)
 
 ## Introduction
