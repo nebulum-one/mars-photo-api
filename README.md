@@ -3,19 +3,19 @@ API Version: [![Version](https://img.shields.io/badge/version-1.1.2-brightgreen.
 Build status: [![CircleCI](https://dl.circleci.com/status-badge/img/gh/corincerami/mars-photo-api/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/corincerami/mars-photo-api/tree/master)
 
 ## Introduction
-The Nebulum Mars Rover Photo API (https://rovers.nebulum.one/) provides photos from NASA's Mars rovers: new images from Perseverance and Curiosity, and archive images from Opportunity and Spirit. It's designed to make rover photo data accessible to developers, educators, artists, and citizen scientists.
+The KODA Mars Rover Photo API (https://rovers.koda.institute/) provides photos from NASA's Mars rovers: new images from Perseverance and Curiosity, and archive images from Opportunity and Spirit. It's designed to make rover photo data accessible to developers, educators, artists, and citizen scientists.
 
-Data is served from https://rovers.nebulum.one.
+Data is served from https://rovers.koda.institute.
 
 ## Quick Start
 
 ### How to Step Onto Mars
 
 You don't need a NASA badge to explore Mars. Start by querying the API. All API endpoints are available here:
-https://rovers.nebulum.one/
+https://rovers.koda.institute/
 
 ```javascript
-fetch('https://rovers.nebulum.one/api/v1/rovers/curiosity/photos?earth_date=2026-02-15')
+fetch('https://rovers.koda.institute/api/v1/rovers/curiosity/photos?earth_date=2026-02-15')
   .then(response => response.json())
   .then(data => console.log(data));
 ```
@@ -153,7 +153,7 @@ Opportunity and Spirit images are the archive's JPEG previews. Thumbnails are no
 - Reduced bandwidth requirements
 
 ## Querying the API
-Base URL: https://rovers.nebulum.one/api/v1
+Base URL: https://rovers.koda.institute/api/v1
 
 ### Photos Endpoint
 
@@ -161,31 +161,31 @@ Base URL: https://rovers.nebulum.one/api/v1
 ```
 GET /photos/<id>
 ```
-Example: https://rovers.nebulum.one/api/v1/photos/878
+Example: https://rovers.koda.institute/api/v1/photos/878
 
 #### By Martian sol:
 ```
 GET /rovers/<rover>/photos?sol=<sol_number>
 ```
-Example: https://rovers.nebulum.one/api/v1/rovers/Curiosity/photos?sol=3718
+Example: https://rovers.koda.institute/api/v1/rovers/Curiosity/photos?sol=3718
 
 #### By Earth date:
 ```
 GET /rovers/<rover>/photos?earth_date=yyyy-mm-dd
 ```
-Example: https://rovers.nebulum.one/api/v1/rovers/Perseverance/photos?earth_date=2025-11-06
+Example: https://rovers.koda.institute/api/v1/rovers/Perseverance/photos?earth_date=2025-11-06
 
 #### Filter by camera:
 ```
 GET /rovers/<rover>/photos?sol=<sol_number>&camera=<camera_abbr>
 ```
-Example: https://rovers.nebulum.one/api/v1/rovers/perseverance/photos?sol=1676&camera=NAVCAM_LEFT
+Example: https://rovers.koda.institute/api/v1/rovers/perseverance/photos?sol=1676&camera=NAVCAM_LEFT
 
 #### Latest photos:
 ```
 GET /rovers/<rover>/latest_photos
 ```
-Example: https://rovers.nebulum.one/api/v1/rovers/Perseverance/latest_photos
+Example: https://rovers.koda.institute/api/v1/rovers/Perseverance/latest_photos
 
 ### Mission Manifest Endpoint
 
@@ -202,8 +202,8 @@ Response includes:
 - total_photos
 - photos (array of photo objects per sol)
 
-Example: https://rovers.nebulum.one/api/v1/manifests/curiosity
+Example: https://rovers.koda.institute/api/v1/manifests/curiosity
 
-## Repository is maintained by Nebulum
-Reach out @ https://nebulum.one/  
-Find more projects at Nebulum Labs @ https://nebulum.one/labs/
+## Repository is maintained by KODA
+Reach out @ https://koda.institute/  
+Find more projects at KODA @ https://koda.institute/

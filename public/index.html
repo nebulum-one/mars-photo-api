@@ -13,39 +13,39 @@
   gtag('config', 'G-WWVWGB4YLT');
 </script>
 
-<title>NASA Mars Rover API - Curiosity & Perseverance Photos | Nebulum One</title>
-<meta name="title" content="NASA Mars Rover API - Curiosity, Perseverance & Opportunity Photos | Nebulum One">
+<title>NASA Mars Rover API - Curiosity & Perseverance Photos | KODA</title>
+<meta name="title" content="NASA Mars Rover API - Curiosity, Perseverance & Opportunity Photos | KODA">
 <meta name="description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers. Real-time mission data with simple JSON responses.">
 <meta name="keywords" content="mars rover api, nasa api, mars photos api, curiosity rover, perseverance rover, mars images, space api, planetary data, mars surface photos, rest api">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rovers.nebulum.one/">
+<meta property="og:url" content="https://rovers.koda.institute/">
 <meta property="og:title" content="Mars Rover API - NASA Curiosity, Perseverance & Opportunity Photos">
 <meta property="og:description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers.">
-<meta property="og:image" content="https://rovers.nebulum.one/og-image.jpg">
+<meta property="og:image" content="https://rovers.koda.institute/og-image.jpg">
 
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://rovers.nebulum.one/">
+<meta property="twitter:url" content="https://rovers.koda.institute/">
 <meta property="twitter:title" content="Mars Rover API - NASA Curiosity, Perseverance & Opportunity Photos">
 <meta property="twitter:description" content="Free REST API to access thousands of Mars surface photos from NASA's Curiosity, Perseverance, Opportunity, and Spirit rovers.">
-<meta property="twitter:image" content="https://rovers.nebulum.one/twitter-image.jpg">
+<meta property="twitter:image" content="https://rovers.koda.institute/twitter-image.jpg">
 
 <meta name="robots" content="index, follow">
 <meta name="language" content="English">
-<meta name="author" content="Nebulum">
-<link rel="canonical" href="https://rovers.nebulum.one/">
-<link rel="icon" type="image/jpeg" href="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg">
-<link rel="apple-touch-icon" href="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg">
+<meta name="author" content="KODA">
+<link rel="canonical" href="https://rovers.koda.institute/">
+<link rel="icon" type="image/svg+xml" href="koda-logo.svg">
+<link rel="apple-touch-icon" href="koda-logo.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebAPI",
-  "name": "Nebulum Mars Rover API",
+  "name": "KODA Mars Rover API",
   "description": "REST API providing access to NASA Mars rover mission photos from Curiosity, Perseverance, Opportunity, and Spirit rovers",
-  "url": "https://rovers.nebulum.one/",
-  "documentation": "https://rovers.nebulum.one/api/v1",
-  "provider": { "@type": "Organization", "name": "Nebulum" }
+  "url": "https://rovers.koda.institute/",
+  "documentation": "https://rovers.koda.institute/api/v1",
+  "provider": { "@type": "Organization", "name": "KODA" }
 }
 </script>
 
@@ -200,7 +200,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="https://nebulum.one/wp-content/uploads/2025/06/cropped-channels4_profile.jpg" alt="">Nebulum <em>Mars Rovers</em></a>
+    <a class="brand" href="#top"><img src="koda-logo.svg" alt="">KODA <em>Mars Rovers</em></a>
     <div class="navlinks">
       <a href="#rovers">Rovers</a>
       <a href="#endpoints">Endpoints</a>
@@ -227,7 +227,7 @@
     <aside class="short">
       <span class="label">The short version</span>
       <dl>
-        <div><dt>Base URL</dt><dd><code>https://rovers.nebulum.one/api/v1</code></dd></div>
+        <div><dt>Base URL</dt><dd><code>https://rovers.koda.institute/api/v1</code></dd></div>
         <div><dt>Rovers</dt><dd>Perseverance, Curiosity, Opportunity and Spirit</dd></div>
         <div><dt>Search by</dt><dd>Sol, Earth date, camera, or photo ID</dd></div>
         <div><dt>Format</dt><dd>JSON over plain GET requests</dd></div>
@@ -278,7 +278,7 @@
         <p>Retrieve a single photo by its unique identifier.</p>
         <code class="path"><b>GET</b>/photos/{id}</code>
       </div>
-      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/photos/878">Open example</a>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.koda.institute/api/v1/photos/878">Open example</a>
     </div>
     <div class="endpoint">
       <div>
@@ -286,7 +286,7 @@
         <p>Photos from a specific Martian day since landing.</p>
         <code class="path"><b>GET</b>/rovers/{rover}/photos?sol={sol_number}</code>
       </div>
-      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/Curiosity/photos?sol=3718">Open example</a>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.koda.institute/api/v1/rovers/Curiosity/photos?sol=3718">Open example</a>
     </div>
     <div class="endpoint">
       <div>
@@ -294,7 +294,7 @@
         <p>Photos taken on a specific Earth calendar date.</p>
         <code class="path"><b>GET</b>/rovers/{rover}/photos?earth_date={YYYY-MM-DD}</code>
       </div>
-      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/Perseverance/photos?earth_date=2025-11-06">Open example</a>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.koda.institute/api/v1/rovers/Perseverance/photos?earth_date=2025-11-06">Open example</a>
     </div>
     <div class="endpoint">
       <div>
@@ -302,7 +302,7 @@
         <p>Add a camera abbreviation to any sol or date search.</p>
         <code class="path"><b>GET</b>/rovers/{rover}/photos?sol={sol}&amp;camera={camera_abbr}</code>
       </div>
-      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/perseverance/photos?sol=1676&camera=NAVCAM_LEFT">Open example</a>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.koda.institute/api/v1/rovers/perseverance/photos?sol=1676&camera=NAVCAM_LEFT">Open example</a>
     </div>
     <div class="endpoint">
       <div>
@@ -310,7 +310,7 @@
         <p>The most recent photos a rover has sent back.</p>
         <code class="path"><b>GET</b>/rovers/{rover}/latest_photos</code>
       </div>
-      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/rovers/Perseverance/latest_photos">Open example</a>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.koda.institute/api/v1/rovers/Perseverance/latest_photos">Open example</a>
     </div>
     <div class="endpoint">
       <div>
@@ -318,7 +318,7 @@
         <p>Landing date, max sol, total photos, and photo counts per sol.</p>
         <code class="path"><b>GET</b>/manifests/{rover_name}</code>
       </div>
-      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.nebulum.one/api/v1/manifests/curiosity">Open example</a>
+      <a class="btn ghost sm" target="_blank" rel="noopener" href="https://rovers.koda.institute/api/v1/manifests/curiosity">Open example</a>
     </div>
   </div>
 </section>
@@ -332,7 +332,7 @@
     <div class="split">
       <div class="code">
         <div class="bar label">Request</div>
-<pre>fetch('https://rovers.nebulum.one/api/v1/rovers/curiosity/photos?earth_date=2026-02-15')
+<pre>fetch('https://rovers.koda.institute/api/v1/rovers/curiosity/photos?earth_date=2026-02-15')
   .then(res =&gt; res.json())
   .then(data =&gt; console.log(data));</pre>
       </div>
@@ -417,7 +417,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Questions <em>developers ask</em></h2>
-      <p>Anything else? Reach out through <a href="https://nebulum.one/" target="_blank" rel="noopener">nebulum.one</a>.</p>
+      <p>Anything else? Reach out through <a href="https://koda.institute/" target="_blank" rel="noopener">koda.institute</a>.</p>
     </div>
     <div class="faq">
       <details open><summary>Do I need an API key?</summary><p>No. The API is free and requires no authentication. Just send a GET request.</p></details>
@@ -455,7 +455,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Built by <a href="https://nebulum.one" target="_blank" rel="noopener">Nebulum</a> &middot; Data from NASA APIs</span>
+    <span>Built by <a href="https://koda.institute" target="_blank" rel="noopener">KODA</a> &middot; Data from NASA APIs</span>
     <span>Free API for developers &middot; <a href="#top">Back to top</a></span>
   </div>
 </footer>
@@ -465,7 +465,7 @@
   go.addEventListener('click', function () {
     var rover = document.getElementById('rover').value;
     var sol = document.getElementById('sol').value || 0;
-    var url = 'https://rovers.nebulum.one/api/v1/rovers/' + rover + '/photos?sol=' + encodeURIComponent(sol);
+    var url = 'https://rovers.koda.institute/api/v1/rovers/' + rover + '/photos?sol=' + encodeURIComponent(sol);
     out.textContent = 'Loading...';
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       var photos = (d.photos || []).slice(0, 6);
